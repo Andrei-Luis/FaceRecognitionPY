@@ -8,7 +8,6 @@ while True:
     if not ret:
         break
 
-    # Convert image from BGR color (OpenCV format) to RGB color (Face Recognition format)
     rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     face_locations = face_recognition.face_locations(rgb_frame)
 
