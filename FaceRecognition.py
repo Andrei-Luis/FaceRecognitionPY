@@ -10,7 +10,7 @@ person2_encoding = face_recognition.face_encodings(person2_image)[0]
 known_face_encodings = [person1_encoding, person2_encoding]
 known_face_names = ["Linus", "Andrei"] 
 
-video_capture = cv2.VideoCapture(2)
+video_capture = cv2.VideoCapture(1)
 
 while True:
     ret, frame = video_capture.read()
@@ -24,7 +24,7 @@ while True:
     for (top, right, bottom, left), face_encoding in zip(face_locations, face_encodings):
 
         matches = face_recognition.compare_faces(known_face_encodings, face_encoding)
-        name = "Who is u"
+        name = "Unknown"
 
         face_distances = face_recognition.face_distance(known_face_encodings, face_encoding)
         
